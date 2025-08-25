@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servaura - Event Planner</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- Header -->
+<header class="bg-white shadow-md sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto flex items-center justify-between p-4">
+    <div class="flex items-center gap-2">
+      <div class="bg-purple-700 text-white rounded-full h-10 w-10 grid place-items-center">
+        ✨
+      </div>
+      <div>
+        <h1 class="font-bold text-xl">Servaura</h1>
+        <p class="text-xs text-gray-500">Your vision, our magic ✨</p>
+      </div>
+    </div>
+    <button class="bg-purple-700 text-white px-4 py-2 rounded-full">Get a Quote</button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="max-w-6xl mx-auto p-6 grid md:grid-cols-2 gap-6 items-center">
+  <div>
+    <h2 class="text-3xl md:text-5xl font-extrabold mb-4">Your vision, our magic – let’s surprise the world together!</h2>
+    <p class="text-gray-600 mb-4">Plan unforgettable weddings, birthdays, and corporate events. Compare vendors, build a budget, and request quotes — all with Servaura.</p>
+    <div class="flex gap-3">
+      <button class="bg-purple-700 text-white px-4 py-2 rounded-full">Start Planning</button>
+      <button class="bg-gray-200 px-4 py-2 rounded-full">Browse Vendors</button>
+    </div>
+  </div>
+  <div class="bg-white p-6 rounded-xl shadow">
+    <form id="plannerForm" class="space-y-4">
+      <div>
+        <label class="block text-sm text-gray-500">Event Type</label>
+        <select id="eventType" class="w-full border rounded-xl p-2">
+          <option value="Wedding">Wedding</option>
+          <option value="Birthday">Birthday</option>
+          <option value="Corporate">Corporate</option>
+          <option value="Concert">Concert</option>
+          <option value="Exhibition">Exhibition</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500">Date</label>
+        <input type="date" id="eventDate" class="w-full border rounded-xl p-2" />
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500">City</label>
+        <input type="text" id="eventCity" placeholder="Dubai" class="w-full border rounded-xl p-2" />
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500">Guests</label>
+        <input type="number" id="guests" value="100" class="w-full border rounded-xl p-2" />
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500">Budget (USD)</label>
+        <input type="number" id="budget" value="10000" class="w-full border rounded-xl p-2" />
+      </div>
+      <div class="text-sm text-gray-600">Estimated Total: <span id="estTotal">$0</span></div>
+      <button type="button" onclick="calculateBudget()" class="bg-purple-700 text-white px-4 py-2 rounded-full w-full">Calculate</button>
+    </form>
+  </div>
+</section>
+
+<!-- Vendors -->
+<section class="max-w-6xl mx-auto p-6">
+  <h3 class="text-2xl font-bold mb-4">Vendor Marketplace</h3>
+  <div id="vendorList" class="grid md:grid-cols-3 gap-4"></div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-white border-t mt-10">
+  <div class="max-w-6xl mx-auto p-4 text-sm text-gray-500 flex justify-between">
+    <div>© 2025 Servaura. All rights reserved.</div>
+    <div>Email: hello@servaura.app | Phone: +971-55-000-0000</div>
+  </div>
+</footer>
+
+<script>
+const vendors = [
+  { name: "Luxe Lights AV", type: "AV & Lighting", price: 2500 },
+  { name: "Golden Spoon Catering", type: "Catering", price: 120 },
+  { name: "BeatHub DJs", type: "Entertainment", price: 1800 },
+  { name: "Frame & Focus", type: "Photography", price: 2200 },
+  { name: "Petal Palette", type: "Decor", price: 1500 }
+];
+
+const vendorList = document.getElementById('vendorList');
+vendors.forEach(v => {
+  const div = document.createElement('div');
+  div.className = 'border rounded-xl p-4 bg-white';
+  div.innerHTML = `<h4 class='font-bold'>${v.name}</h4><p class='text-sm text-gray-500'>${v.type}</p><p class='font-semibold'>$${v.price}</p>`;
+  vendorList.appendChild(div);
+});
+
+function calculateBudget(){
+  const guests = parseInt(document.getElementById('guests').value);
+  const budget = parseInt(document.getElementById('budget').value);
+  const estFood = 120 * guests; // basic catering estimate
+  const decorAv = 4500;
+  const total = estFood + decorAv;
+  document.getElementById('estTotal').innerText = `$${total}`;
+  alert(total > budget ? 'Over Budget!' : 'Within Budget!');
+}
+
+</script>
+
+</body>
+</html>
